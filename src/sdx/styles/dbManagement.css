@@ -1,0 +1,12 @@
+@charset "utf-8";
+/* ============================================
+   SDX dbManagement — 검출DB (React 전환)
+   ============================================ */
+
+.sdx-db-detect-chip {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #4caf50;
+}

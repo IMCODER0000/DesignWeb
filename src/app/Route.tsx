@@ -18,6 +18,9 @@ import WizardPopup from "../features/wizard_popup/WizardPopup.tsx";
 import WizardPage from "../features/wizard_popup/WizardPage.tsx";
 import WizardPage2 from "../features/wizard_popup/WizardPage2.tsx";
 import DetectionPage from "../features/detection/DetectionPage.tsx";
+import WizardStep2Page from "../features/filter/page/WizardStep2.tsx";
+import WizardPopupPage from "../features/filter/page/WizardPopup.tsx";
+import InstanceSchemaSplit from "../features/filter/page/InstanceSchemaSplit.tsx";
 
 
 const router = createBrowserRouter([
@@ -101,6 +104,18 @@ const router = createBrowserRouter([
         element: <WizardPopup open={false} onClose={function(): void {
             throw new Error('Function not implemented.');
         } } />,
+    },
+    {
+        path: '/filter/instance-step',
+        element: <WizardStep2Page />,
+    },
+    {
+        path: '/filter/instance-popup',
+        element: <WizardPopupPage />,
+    },
+    {
+        path: '/filter/instance-split',
+        element: <InstanceSchemaSplit />,
     },
 
 

@@ -28,7 +28,10 @@ const items: data[] = [
     {id:4,title:"검증필터 프로토 타입 페이지", desc:"검증필터 프로토 타입 페이지" ,tag:4, url:"/filter"},
     {id:7,title:"검출 패턴 관리 v2", desc:"도메인 변수명 적용 필터 페이지" ,tag:7, url:"/filter2"},
     {id:5,title:"마법사",   desc:"호그와트 - 그리핀도르",    tag:5, url:"/wizard"},
-    {id:6,title:"마법사2",  desc:"검출 마법사 팝업 페이지",  tag:6, url:"/detection"}
+    {id:6,title:"마법사2",  desc:"검출 마법사 팝업 페이지",  tag:6, url:"/detection"},
+    {id:8,title:"인스턴스 선택 Step", desc:"WizardStep2 — DB 클릭 시 스키마 패널 열림", tag:8, url:"/filter/instance-step"},
+    {id:9,title:"인스턴스 선택 팝업", desc:"WizardPopup — 슬라이드업 팝업 형태",         tag:9, url:"/filter/instance-popup"},
+    {id:10,title:"인스턴스+스키마 분할", desc:"왼쪽 인스턴스 / 오른쪽 스키마 항상 표시",  tag:10, url:"/filter/instance-split"},
 ]
 
 const Main = () => {

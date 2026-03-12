@@ -1,0 +1,456 @@
+/* frontend/sdx/src/styles/validation.css */
+
+@charset "utf-8";
+/* ============================================
+   SDX Validation — 검토/승인
+   ============================================ */
+
+.sdx-val-content {
+    font-family: 'Pretendard', 'Segoe UI', sans-serif;
+    background: #f0f4f8;
+    color: #1a202c;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.sdx-val-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+
+/* --- Summary Cards --- */
+.sdx-val-cards {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.sdx-val-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    border-left: 4px solid #cbd5e0;
+    text-align: center;
+}
+
+.sdx-val-card .val { font-size: 28px; font-weight: 800; color: #1B3A5C; }
+.sdx-val-card .lbl { font-size: 11px; color: #718096; font-weight: 600; margin-top: 2px; text-transform: uppercase; letter-spacing: .5px; }
+.sdx-val-card.c-crit { border-left-color: #e53e3e; }
+.sdx-val-card.c-high { border-left-color: #ed8936; }
+.sdx-val-card.c-med  { border-left-color: #ecc94b; }
+.sdx-val-card.c-low  { border-left-color: #48bb78; }
+.sdx-val-card.c-pending { border-left-color: #805ad5; }
+.sdx-val-card.c-fp   { border-left-color: #a0aec0; }
+
+/* --- Tabs --- */
+.sdx-val-tabs {
+    display: flex;
+    background: #fff;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.sdx-val-tab {
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #718096;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: .2s;
+}
+
+.sdx-val-tab:hover { color: #2E86C1; background: #f7fafc; }
+.sdx-val-tab.active { color: #1B3A5C; border-bottom-color: #2E86C1; }
+
+.sdx-val-panel {
+    background: #fff;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* .sdx-val-panel.hidden 제거 — React 조건부 렌더링 사용 */
+
+/* --- Filter Row --- */
+.sdx-val-filter-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.sdx-val-filter-row select,
+.sdx-val-filter-row input {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.sdx-val-filter-row select { min-width: 120px; }
+
+/* --- Buttons --- */
+.sdx-val-btn {
+    padding: 7px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.sdx-val-btn-primary { background: #2E86C1; color: #fff; }
+.sdx-val-btn-primary:hover { background: #1B3A5C; }
+.sdx-val-btn-success { background: #38a169; color: #fff; }
+.sdx-val-btn-success:hover { background: #276749; }
+.sdx-val-btn-warning { background: #dd6b20; color: #fff; }
+.sdx-val-btn-warning:hover { background: #c05621; }
+.sdx-val-btn-danger { background: #e53e3e; color: #fff; }
+.sdx-val-btn-danger:hover { background: #c53030; }
+.sdx-val-btn-ghost { background: #edf2f7; color: #4a5568; }
+.sdx-val-btn-ghost:hover { background: #e2e8f0; }
+.sdx-val-btn-sm { padding: 4px 10px; font-size: 11px; }
+
+/* --- Queue Groups --- */
+.sdx-val-queue-group {
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sdx-val-queue-header {
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sdx-val-queue-header.crit { background: #fff5f5; color: #c53030; border-left: 4px solid #e53e3e; }
+.sdx-val-queue-header.high { background: #fffaf0; color: #c05621; border-left: 4px solid #ed8936; }
+.sdx-val-queue-header.med  { background: #fffff0; color: #975a16; border-left: 4px solid #ecc94b; }
+.sdx-val-queue-header.low  { background: #f0fff4; color: #276749; border-left: 4px solid #48bb78; }
+
+.sdx-val-queue-header .cnt {
+    background: rgba(0,0,0,.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.sdx-val-queue-body { display: none; padding: 0; }
+.sdx-val-queue-body.open { display: block; }
+
+/* --- Queue Table --- */
+.sdx-val-q-table { width: 100%; border-collapse: collapse; }
+
+.sdx-val-q-table th {
+    font-size: 11px;
+    font-weight: 700;
+    color: #718096;
+    padding: 8px 12px;
+    text-align: left;
+    background: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.sdx-val-q-table td {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+}
+
+.sdx-val-q-table tr:hover { background: #f7fafc; }
+.sdx-val-q-table tr.selected { background: #ebf8ff; }
+
+/* --- Badges --- */
+.sdx-val-badge {
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.sdx-val-b-crit    { background: #fed7d7; color: #c53030; }
+.sdx-val-b-high    { background: #feebc8; color: #c05621; }
+.sdx-val-b-med     { background: #fefcbf; color: #975a16; }
+.sdx-val-b-low     { background: #c6f6d5; color: #276749; }
+.sdx-val-b-info    { background: #e2e8f0; color: #4a5568; }
+.sdx-val-b-pending  { background: #e9d8fd; color: #6b46c1; }
+.sdx-val-b-approved { background: #c6f6d5; color: #276749; }
+.sdx-val-b-modified { background: #bee3f8; color: #2b6cb0; }
+.sdx-val-b-fp       { background: #fed7d7; color: #c53030; }
+.sdx-val-b-rejected { background: #feebc8; color: #c05621; }
+.sdx-val-b-hold     { background: #e2e8f0; color: #4a5568; }
+
+/* --- Score Bar --- */
+.sdx-val-score-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: #edf2f7;
+    width: 80px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.sdx-val-score-fill { height: 100%; border-radius: 3px; }
+
+.sdx-val-chk { width: 16px; height: 16px; cursor: pointer; accent-color: #2E86C1; }
+
+/* --- Detail Modal --- */
+.sdx-val-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    overflow-y: auto;
+}
+
+/* .show 클래스 제거 — React에서 조건부 렌더링으로 항상 display:flex */
+
+.sdx-val-modal {
+    background: #fff;
+    border-radius: 12px;
+    width: 720px;
+    max-width: 95vw;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.sdx-val-modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sdx-val-modal-header h2 { font-size: 16px; font-weight: 700; color: #1B3A5C; }
+
+.sdx-val-modal-close {
+    font-size: 20px;
+    cursor: pointer;
+    color: #a0aec0;
+    font-weight: 700;
+    padding: 4px 8px;
+    background: none;
+    border: none;
+}
+
+.sdx-val-modal-close:hover { color: #e53e3e; }
+
+.sdx-val-modal-body { padding: 20px; }
+
+.sdx-val-modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* --- Info Grid --- */
+.sdx-val-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sdx-val-info-box {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.sdx-val-info-box .ib-label {
+    font-size: 11px;
+    color: #718096;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.sdx-val-info-box .ib-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1B3A5C;
+    margin-top: 4px;
+}
+
+/* --- Score Detail --- */
+.sdx-val-score-detail {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.sdx-val-score-detail h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 10px;
+}
+
+.sdx-val-score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 12px;
+}
+
+.sdx-val-score-row .sr-label { color: #718096; }
+.sdx-val-score-row .sr-calc  { color: #4a5568; font-family: monospace; }
+.sdx-val-score-row .sr-val   { font-weight: 700; color: #1B3A5C; }
+
+.sdx-val-score-total {
+    border-top: 2px solid #e2e8f0;
+    margin-top: 8px;
+    padding-top: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    color: #1B3A5C;
+}
+
+/* --- Sample Box --- */
+.sdx-val-sample-box {
+    background: #1a202c;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    color: #68d391;
+    letter-spacing: 1px;
+}
+
+.sdx-val-sample-box span {
+    display: inline-block;
+    margin: 4px 8px 4px 0;
+    background: rgba(255,255,255,.08);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* --- Action Group --- */
+.sdx-val-action-group { margin-bottom: 12px; }
+
+.sdx-val-action-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 4px;
+}
+
+.sdx-val-action-group select,
+.sdx-val-action-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.sdx-val-action-group textarea { height: 60px; resize: vertical; }
+
+/* --- Charts --- */
+.sdx-val-chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sdx-val-chart-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.sdx-val-chart-box h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1B3A5C;
+    margin-bottom: 12px;
+}
+
+.sdx-val-chart-wrap { position: relative; height: 260px; }
+
+/* --- Audit Log --- */
+.sdx-val-log-entry {
+    padding: 10px 0;
+    border-bottom: 1px solid #edf2f7;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.sdx-val-log-time {
+    font-size: 11px;
+    color: #a0aec0;
+    min-width: 130px;
+    font-family: monospace;
+}
+
+.sdx-val-log-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.sdx-val-log-icon.approve { background: #c6f6d5; color: #276749; }
+.sdx-val-log-icon.modify  { background: #bee3f8; color: #2b6cb0; }
+.sdx-val-log-icon.fp      { background: #fed7d7; color: #c53030; }
+.sdx-val-log-icon.reject  { background: #feebc8; color: #c05621; }
+
+.sdx-val-log-content { flex: 1; }
+.sdx-val-log-content .log-who  { font-weight: 700; font-size: 12px; color: #1B3A5C; }
+.sdx-val-log-content .log-what { font-size: 12px; color: #4a5568; margin-top: 2px; }
+
+/* --- Rules Table --- */
+.sdx-val-rules-table { width: 100%; border-collapse: collapse; }
+.sdx-val-rules-table th { font-size: 11px; font-weight: 700; color: #718096; padding: 8px 12px; text-align: left; background: #f7fafc; border-bottom: 1px solid #e2e8f0; text-transform: uppercase; letter-spacing: .5px; }
+.sdx-val-rules-table td { padding: 10px 12px; font-size: 12px; border-bottom: 1px solid #edf2f7; }
+.sdx-val-rules-table tr:hover { background: #f7fafc; }
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .sdx-val-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .sdx-val-cards { grid-template-columns: repeat(2, 1fr); }
+    .sdx-val-chart-row { grid-template-columns: 1fr; }
+    .sdx-val-info-grid { grid-template-columns: 1fr; }
+}
